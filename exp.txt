@@ -1,0 +1,372 @@
+EXP 3 : Decision Tree Algorithm using Python. 
+
+ # Import Libraries 
+import pandas as pd, matplotlib.pyplot as plt 
+from sklearn.model_selection import train_test_split from sklearn.preprocessing import LabelEncoder from sklearn.tree import DecisionTreeClassifier, plot_tree from sklearn.metrics import accuracy_score, confusion_matrix 
+# Load Dataset 
+df = pd.read_csv("dataset.csv") # Change dataset name 
+# Convert categorical columns 
+for col in df.select_dtypes(include='object').columns:  df[col] = LabelEncoder().fit_transform(df[col]) 
+# Features and Target 
+X = df.drop("TargetColumn", axis=1) # Change target column y = df["TargetColumn"] 
+# Split Data 
+X_train,X_test,y_train,y_test = train_test_split( 
+ X,y,test_size=0.2,random_state=42) 
+# Decision Tree Model 
+model = DecisionTreeClassifier(max_depth=3) 
+model.fit(X_train,y_train) 
+pred = model.predict(X_test) 
+# Results 
+print("Accuracy =", accuracy_score(y_test,pred)) print(confusion_matrix(y_test,pred)) 
+# Decision Tree Diagram 
+plt.figure(figsize=(10,5)) 
+plot_tree(model, filled=True) 
+plt.show()
+
+EXP 4 : Naive Bayes and (SVM) Algorithms using Python 
+NAIVE BAYES :  
+
+# Import Libraries 
+import pandas as pd, seaborn as sns, matplotlib.pyplot as plt from sklearn.model_selection import train_test_split from sklearn.preprocessing import LabelEncoder, StandardScaler from sklearn.naive_bayes import GaussianNB 
+from sklearn.metrics import accuracy_score, confusion_matrix 
+# Load Dataset 
+df = pd.read_csv("dataset.csv") 
+# Convert categorical columns 
+for col in df.select_dtypes(include='object').columns:  df[col] = LabelEncoder().fit_transform(df[col]) 
+# Features and Target 
+X = df.drop("TargetColumn", axis=1) 
+y = df["TargetColumn"] 
+# Split Data 
+X_train,X_test,y_train,y_test = train_test_split( 
+ X,y,test_size=0.2,random_state=42) 
+# Scaling 
+sc = StandardScaler() 
+X_train = sc.fit_transform(X_train) 
+X_test = sc.transform(X_test) 
+# Naive Bayes 
+model = GaussianNB() 
+model.fit(X_train,y_train) 
+pred = model.predict(X_test)
+# Results 
+print("Accuracy =", accuracy_score(y_test,pred)) sns.heatmap( 
+ confusion_matrix(y_test,pred), 
+ annot=True, 
+ fmt='d' 
+) 
+plt.title("Naive Bayes") 
+plt.show() 
+
+SVM CODE :  
+
+# Import Libraries 
+import pandas as pd, seaborn as sns, matplotlib.pyplot as plt from sklearn.model_selection import train_test_split from sklearn.preprocessing import LabelEncoder, StandardScaler from sklearn.svm import SVC 
+from sklearn.metrics import accuracy_score, confusion_matrix 
+# Load Dataset 
+df = pd.read_csv("dataset.csv") 
+# Convert categorical columns 
+for col in df.select_dtypes(include='object').columns:  df[col] = LabelEncoder().fit_transform(df[col]) 
+# Features and Target 
+X = df.drop("TargetColumn", axis=1) 
+y = df["TargetColumn"] 
+# Split Data 
+X_train,X_test,y_train,y_test = train_test_split( 
+ X,y,test_size=0.2,random_state=42) 
+# Scaling 
+sc = StandardScaler()
+X_train = sc.fit_transform(X_train) 
+X_test = sc.transform(X_test) 
+# SVM 
+model = SVC() 
+model.fit(X_train,y_train) 
+pred = model.predict(X_test) 
+# Results 
+print("Accuracy =", accuracy_score(y_test,pred)) sns.heatmap( 
+ confusion_matrix(y_test,pred), 
+ annot=True, 
+ fmt='d' 
+) 
+plt.title("SVM") 
+plt.show()
+
+
+EXP 5 : Implement Linear Regression/Logistic Regression algorithms using  Python on real-world dataset 
+
+LINEAR REGRESSION: 
+
+# Import Libraries 
+import pandas as pd 
+from sklearn.model_selection import train_test_split 
+from sklearn.preprocessing import LabelEncoder, StandardScaler from sklearn.linear_model import LinearRegression 
+from sklearn.metrics import mean_squared_error 
+# Load Dataset 
+df = pd.read_csv("dataset.csv") 
+# Convert categorical columns 
+for col in df.select_dtypes(include='object').columns: 
+ df[col] = LabelEncoder().fit_transform(df[col]) 
+# Features and Target 
+X = df.drop("TargetColumn", axis=1) 
+y = df["TargetColumn"] 
+# Split Data 
+X_train,X_test,y_train,y_test = train_test_split( 
+ X,y,test_size=0.2,random_state=42) 
+# Scaling 
+sc = StandardScaler() 
+X_train = sc.fit_transform(X_train) 
+X_test = sc.transform(X_test) 
+# Linear Regression 
+model = LinearRegression() 
+model.fit(X_train,y_train) 
+pred = model.predict(X_test)
+# Result 
+print("MSE =", mean_squared_error(y_test,pred)) 
+
+LOGISTIC REGRESSION: 
+
+# Import Libraries 
+import pandas as pd, seaborn as sns, matplotlib.pyplot as plt from sklearn.model_selection import train_test_split from sklearn.preprocessing import LabelEncoder, StandardScaler from sklearn.linear_model import LogisticRegression from sklearn.metrics import accuracy_score, confusion_matrix 
+# Load Dataset 
+df = pd.read_csv("dataset.csv") 
+# Convert categorical columns 
+for col in df.select_dtypes(include='object').columns:  df[col] = LabelEncoder().fit_transform(df[col]) 
+# Features and Target 
+X = df.drop("TargetColumn", axis=1) 
+y = df["TargetColumn"] 
+# Split Data 
+X_train,X_test,y_train,y_test = train_test_split( 
+ X,y,test_size=0.2,random_state=42) 
+# Scaling 
+sc = StandardScaler() 
+X_train = sc.fit_transform(X_train) 
+X_test = sc.transform(X_test) 
+# Logistic Regression 
+model = LogisticRegression() 
+model.fit(X_train,y_train)
+pred = model.predict(X_test) 
+# Results 
+print("Accuracy =", accuracy_score(y_test,pred)) sns.heatmap( 
+ confusion_matrix(y_test,pred), 
+ annot=True, 
+ fmt='d' 
+) 
+plt.title("Logistic Regression") 
+plt.show()
+
+EXP 6 : Implementation of K-Means Clustering Algorithm using Python. 
+
+# Import Libraries 
+import pandas as pd, matplotlib.pyplot as plt 
+from sklearn.preprocessing import LabelEncoder 
+from sklearn.cluster import KMeans 
+# Load Dataset 
+df = pd.read_csv("dataset.csv") # Change dataset name 
+# Convert categorical columns 
+for col in df.select_dtypes(include='object').columns: 
+ df[col] = LabelEncoder().fit_transform(df[col]) 
+# Select Features 
+X = df.iloc[:,0:2] # Select columns for clustering 
+# K-Means Model 
+kmeans = KMeans(n_clusters=3, random_state=42) 
+df["Cluster"] = kmeans.fit_predict(X) 
+# Plot Clusters 
+plt.scatter(X.iloc[:,0], X.iloc[:,1], c=df["Cluster"]) 
+plt.scatter( 
+ kmeans.cluster_centers_[:,0], 
+ kmeans.cluster_centers_[:,1], 
+ marker='X', 
+ s=200 
+) 
+plt.title("K-Means Clustering") 
+plt.show()
+
+
+// weka steps
+
+Exp 7: Apriori Algorithm in WEKA
+
+Dataset (market.arff)
+
+@relation market
+
+@attribute bread {yes,no}
+@attribute butter {yes,no}
+@attribute jam {yes,no}
+@attribute milk {yes,no}
+@attribute juice {yes,no}
+@attribute curd {yes,no}
+
+@data
+yes,yes,yes,yes,no,no
+yes,yes,no,yes,no,no
+yes,no,no,no,yes,yes
+yes,no,no,yes,yes,no
+no,yes,no,yes,yes,no
+
+
+Steps:
+
+1] Save file as market.arff.
+
+2] Open WEKA → Explorer.
+
+3] Preprocess → Open File → market.arff.
+
+4] Go to Associate tab.
+
+5] Click Choose.
+
+6] Select:
+
+Associations → Apriori
+
+Set support and confidence if required.
+
+7] Click Start.
+
+Observe:
+
+Frequent Itemsets
+
+Association Rules
+
+Support, Confidence and Lift Values. 
+
+
+EXP 1 : Data Exploration and Preprocessing using WEKA
+Aim
+ 
+To perform data exploration and preprocessing using WEKA.
+ 
+Software Required
+WEKA Tool
+Dataset (.csv/.arff)
+Procedure
+Step 1
+ 
+Open WEKA.
+ 
+Step 2
+ 
+Click:
+ 
+Explorer
+Step 3
+ 
+Click:
+ 
+Open File
+ 
+Select dataset file.
+ 
+Example:
+ 
+dataset.csv
+Step 4
+ 
+Dataset details will appear:
+ 
+Relation Name
+Attributes
+Instances
+Step 5
+ 
+Go to:
+ 
+Preprocess Tab
+Step 6
+ 
+Apply filters.
+ 
+Replace Missing Values
+Choose → filters → unsupervised → attribute → ReplaceMissingValues
+ 
+Click:
+ 
+Apply
+Normalize Dataset
+Choose → filters → unsupervised → attribute → Normalize
+ 
+Click:
+ 
+Apply
+Remove Attribute
+Choose → filters → unsupervised → attribute → Remove
+ 
+Select unwanted column.
+ 
+Step 7
+ 
+Save processed dataset.
+ 
+Result
+ 
+Dataset successfully preprocessed using WEKA.
+
+
+
+Exp 2(A): Classification Using J48 in WEKA
+Open WEKA → Explorer.
+
+Load dataset.
+
+Go to Classify tab.
+
+Click Choose.
+
+Select:
+
+trees → J48
+
+Select test option:
+
+Use Training Set / Percentage Split / Cross Validation.
+
+Click Start.
+
+Observe:
+
+Accuracy
+
+Confusion Matrix
+
+Correctly Classified Instances
+
+Error Rate
+
+
+Exp 2(B): Classification Using Naive Bayes in WEKA
+Open WEKA.
+
+Load dataset.
+
+Go to Classify tab.
+
+Click Choose.
+
+Select:
+
+bayes → NaiveBayes
+
+Select testing option.
+
+Click Start.
+
+Observe Accuracy and Confusion Matrix.
+
+Exp 2(C): Clustering Using SimpleKMeans in WEKA
+Open WEKA → Explorer.
+
+Load dataset.
+
+Go to Cluster tab.
+
+Click Choose.
+
+Select:
+
+SimpleKMeans
+
+Set K value (Number of Clusters).
+
+Click Start.
+
+Observe cluster assignments and centroids.
